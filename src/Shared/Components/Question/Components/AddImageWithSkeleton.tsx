@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../question.module.css";
 import type { QuestionType } from "Shared/Schemas/TournamentSchema";
 
@@ -10,10 +10,21 @@ interface Props {
 export function AddImageWithSkeleton({ src, addMetadata }: Props) {
 	const [loaded, setLoaded] = useState(false);
 	const [isError, setIsError] = useState(false);
+	const imgRef = useRef<HTMLImageElement>(null);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <нужен сброс при смене src>
 	useEffect(() => {
-		setLoaded(false);
+		setIsError(false);
+		const img = imgRef.current;
+		if (!img) {
+			setLoaded(false);
+			return;
+		}
+
+		// Если изображение уже загружено (из кеша) — сразу ставим loaded
+		if (img.complete && img.naturalWidth > 0) {
+			setLoaded(true);
+		}
 	}, [src]);
 
 	if (!addMetadata) {
@@ -35,6 +46,7 @@ export function AddImageWithSkeleton({ src, addMetadata }: Props) {
 
 			<img
 				src={src}
+				ref={imgRef}
 				alt="раздаточный материал"
 				className={styles.image}
 				style={{ display: loaded ? "block" : "none" }}
