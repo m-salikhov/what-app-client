@@ -60,7 +60,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						})
 					}
 					value={q.add}
-					rows={q.add ? 3 : 1}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
@@ -76,7 +75,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						})
 					}
 					value={q.text}
-					rows={5}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
@@ -92,7 +90,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						});
 					}}
 					value={q.answer}
-					rows={1}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
@@ -108,7 +105,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						})
 					}
 					value={q.alterAnswer}
-					rows={1}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
@@ -124,7 +120,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						})
 					}
 					value={q.comment}
-					rows={q.comment ? 5 : 1}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
@@ -180,7 +175,6 @@ export function EditFormQuestion({ q, dispatch }: Props) {
 						})
 					}
 					value={q.author}
-					rows={1}
 					disabled={q.qNumber === -1}
 				/>
 			</label>
