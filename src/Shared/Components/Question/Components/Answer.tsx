@@ -3,6 +3,13 @@ import type { QuestionType } from "Shared/Schemas/TournamentSchema";
 import styles from "../question.module.css";
 
 export function Answer({ q }: { q: QuestionType }) {
+	let sources = q.source;
+
+	if (sources.length === 1 && sources[0].link.includes("\n")) {
+		const linksArr = sources[0].link.split("\n");
+		sources = linksArr.map((link, id) => ({ id, link }));
+	}
+
 	return (
 		<div className={styles.answer}>
 			<div className={styles.answerBlock}>
@@ -23,28 +30,29 @@ export function Answer({ q }: { q: QuestionType }) {
 				</p>
 			)}
 
-			{q.source.length === 1 && (
+			{sources.length === 1 && (
 				<div className={styles.answerSource}>
 					<p className={styles.answerSourceOne}>
 						<span>Источник: </span>{" "}
-						{q.source[0].link.startsWith("http") ? (
-							<ExternalLinkText text={q.source[0].link} href={q.source[0].link} />
+						{sources[0].link.startsWith("http") ? (
+							<ExternalLinkText text={sources[0].link} href={sources[0].link} />
 						) : (
-							q.source[0].link
+							sources[0].link
 						)}
 					</p>
 				</div>
 			)}
 
-			{q.source.length > 1 && (
+			{sources.length > 1 && (
 				<div className={styles.answerSource}>
 					<p className={styles.answerSourceMany}>Источники:</p>
-					{q.source.map((v, i) => (
+					{sources.map((v, i) => (
 						<p key={v.id}>
+							<span>{`${++i}`}</span>
 							{v.link.startsWith("http") ? (
-								<ExternalLinkText text={`${++i}.\xA0${v.link}`} href={v.link} />
+								<ExternalLinkText text={`${v.link}`} href={v.link} />
 							) : (
-								`${++i}.\xA0${v.link}`
+								v.link
 							)}
 						</p>
 					))}

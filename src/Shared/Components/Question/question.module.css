@@ -185,6 +185,11 @@
 
 			& ~ p {
 				padding-left: 0.5rem;
+				display: flex;
+
+				span {
+					padding-right: 0.5rem;
+				}
 
 				a {
 					display: inline-block;

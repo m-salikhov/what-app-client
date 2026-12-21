@@ -24,7 +24,6 @@ export function EditFormEditors({ editors, dispatch }: Props) {
 							})
 						}
 						value={editor.name}
-						rows={1}
 					/>
 					<button
 						type="button"
